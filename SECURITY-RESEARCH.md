@@ -86,7 +86,6 @@ The following tests were run in `/tmp/primus-elliptic-test`, not in the main pro
 - The targeted helper-level leading-zero regression test in Section 6.1 is complete. A deterministic test that forces the RFC 6979 DRBG to emit the edge-case nonce during a complete ECDSA signing operation has **not yet been completed**.
 - These tests do not constitute a cryptographic audit or prove the fork is safe for production use.
 
-
 ## 6.1 Targeted leading-zero regression test
 
 A focused helper-level regression test was run in the isolated lab against the original and fork implementations using the P-521 curve.
@@ -155,3 +154,39 @@ Before reconsidering adoption:
 The inspected fork contains a source-level change consistent with preserving leading zero bytes in the ECDSA nonce path, and it passed the isolated basic ECDSA, ethers, and synthetic Primus compatibility checks.
 
 However, the missing published test suite, failed npm override experiment, and incomplete edge-case regression mean the fork is **not approved for integration**. Keeping the main project unchanged is the safer and more reproducible decision for this submission.
+
+## 10. Live Primus endpoint connectivity observations
+
+**Test date:** 23 December 2026  
+**Test environment:** Debian 13 laptop, from the user's network in Nigeria  
+**Purpose:** Record connectivity diagnostics encountered while attempting to generate a fresh live zkTLS attestation.
+
+The SDK initialized its WASM module and began attestation generation, but returned proxy/Pado connection errors (`10004` and `10003`). The following independent command-line checks were then performed:
+
+| Check | Observation |
+|---|---|
+| DNS lookup for `api.padolabs.org` | Resolved to `104.198.123.19` |
+| HTTPS GET `https://api.padolabs.org/public/algo/nodes` | HTTP 200; JSON response identified `api2.padolabs.org` as both `algorithmDomain` and `algoProxyDomain` |
+| DNS lookup for `api2.padolabs.org` | Resolved to `35.190.227.104` |
+| TCP connection to `api2.padolabs.org:443` | Connection refused (`nc` and `curl`) |
+| HTTPS request to `https://api2.padolabs.org/algoproxy` | Failed before TLS/HTTP because TCP port 443 refused the connection |
+| DNS lookup for `api-dev.padolabs.org` | Resolved to `35.200.116.50` |
+| TCP connection to `api-dev.padolabs.org:443` | Port open |
+| HTTPS GET `https://api-dev.padolabs.org/algoproxy` | HTTP 502 Bad Gateway |
+| HTTPS GET `https://api-dev.padolabs.org/algorithm` | HTTP 502 Bad Gateway |
+
+The SDK's installed `dist/classes/AlgorithmUrls.js` source shows that it fetches the node list from the public discovery API, probes each advertised proxy using a WebSocket connection to `wss://<algoProxyDomain>/algoproxy`, and then constructs the algorithm and proxy WebSocket URLs from the selected node. In this test, the advertised production proxy could not accept a TCP connection on port 443, so the SDK could not complete its WebSocket reachability probe.
+
+### Interpretation and limitations
+
+- These observations establish that the production proxy endpoint refused TCP connections from this test environment at the time of testing, while the development host accepted TCP connections but returned HTTP 502 for the two tested paths.
+- The successful discovery API response does not prove that the downstream algorithm/proxy services are healthy.
+- The development HTTP 502 responses indicate an upstream failure reported by that server; they do not establish the cause.
+- A plain HTTPS GET is not a complete WebSocket handshake test. The production TCP refusal is the decisive observation because the connection failed before any HTTP or WebSocket exchange could occur.
+- These tests were run from one network and one time window. They do **not** establish a global Primus/Pado outage, and the endpoints or their configuration may change.
+- A credentials problem cannot be completely excluded from these observations, but the connection refusal occurs before the SDK can establish the proxy connection where credentials could be validated. The available evidence therefore makes endpoint/network connectivity the leading explanation, not an incorrect App ID or App Secret.
+- No SDK endpoint, credentials, or production project configuration was modified during these tests.
+
+### Conclusion
+
+Fresh live attestation generation remained blocked during this test window by observed connectivity failures on the advertised production proxy and HTTP 502 responses from the tested development routes. This is recorded as an unresolved external service/connectivity limitation, not as a confirmed global service outage or a defect proven to be inside the SDK.
