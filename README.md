@@ -21,16 +21,25 @@ This is an experimental developer proof of concept, not a production verificatio
 
 ```text
 github-repo-proof/
+├── .github/
+│   └── workflows/
+│       └── node-ci.yml
 ├── .env.example
 ├── .gitignore
+├── LICENSE
 ├── package.json
+├── package-lock.json
+├── README.md
+├── SECURITY-RESEARCH.md
 ├── proofs/
 │   └── .gitkeep
-└── src/
-    ├── config.js
-    ├── github.js
-    ├── index.js
-    └── primus.js
+├── src/
+│   ├── config.js
+│   ├── github.js
+│   ├── index.js
+│   └── primus.js
+└── test/
+    └── github.test.js
 ```
 
 ## Requirements
