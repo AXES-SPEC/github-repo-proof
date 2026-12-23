@@ -1,0 +1,59 @@
+# Submission Summary — Primus zkTLS Verification Lab
+
+## Project overview
+
+The Primus zkTLS Verification Lab is an experimental Node.js proof of concept that requests an attestation for selected fields from a public GitHub repository API response.
+
+The application is designed to:
+1. Validate a GitHub repository identifier.
+2. Build a request for the public GitHub API.
+3. Select the repository's `full_name` and `stargazers_count` fields.
+4. Request an attestation through `@primuslabs/zktls-core-sdk`.
+5. Verify the returned attestation with the SDK.
+6. Modify a copy of the attested data and check that verification rejects it.
+7. Save successful proof output locally with restrictive file permissions.
+
+## Implementation
+
+- Node.js application split into configuration, GitHub request construction, Primus integration, and orchestration modules.
+- Input validation and offline unit tests for repository identifiers and request construction.
+- Environment-based credential handling; real credentials are not included in the repository.
+- Generated proof JSON and local secrets are excluded from version control.
+- GitHub Actions runs syntax checks and unit tests on Node.js 20 and 22.
+
+## Evidence and validation
+
+- An initial live end-to-end run succeeded during development: the SDK initialized, returned an attestation, verified its signature, rejected a modified copy, and saved the output locally.
+- Later live runs could not be reproduced because connections to the configured Primus algorithm proxy failed. The observed errors and network checks are documented in the README.
+- The offline unit tests and CI pipeline validate project code and request construction; they do not replace a live Primus attestation.
+- The latest successful CI run before the final documentation-only updates is recorded in the repository's Actions history. The CI run for the final documentation commits must also complete successfully before submission.
+
+## Security research
+
+The accompanying [Security Research Report](SECURITY-RESEARCH.md) investigates the transitive `elliptic@6.6.1` dependency and the community-maintained `@mapped/elliptic` fork.
+
+The research includes:
+- Dependency-path identification and advisory context.
+- Source-level comparison of the ECDSA nonce truncation logic.
+- Isolated ECDSA, ethers, and synthetic Primus SDK compatibility checks.
+- A helper-level P-521 leading-zero regression test.
+- Reproducibility limitations in the fork's published npm package.
+
+The fork was not adopted. The helper-level test does not force the RFC 6979 edge case through a complete ECDSA signing operation, and the synthetic Primus test does not establish compatibility with genuine production attestations.
+
+## Known limitations
+
+- A fresh live Primus attestation could not be reproduced during the latest development attempts because of the proxy connection issue.
+- The current offline unit tests do not exercise the live Primus service.
+- The security investigation is not a formal cryptographic audit or a complete exploit reproduction.
+- The upstream `elliptic` dependency risk remains documented and unresolved in the current dependency tree.
+
+## Reproduction
+
+See the README for prerequisites, credential setup, execution commands, expected verification behaviour, and the known service issue.
+
+Repository: https://github.com/AXES-SPEC/github-repo-proof
+
+## Scope of claims
+
+This submission demonstrates an implemented integration workflow, signature-verification and tamper-check logic, automated offline tests, and a documented dependency-security investigation. It does not claim production readiness, uninterrupted Primus service availability, a complete cryptographic audit, or a fully resolved transitive dependency vulnerability.
