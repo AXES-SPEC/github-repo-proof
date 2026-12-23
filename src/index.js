@@ -30,7 +30,7 @@ async function main() {
   const filename = `attestation-${Date.now()}.json`;
   const outputPath = path.join(outputDir, filename);
 
-  fs.writeFileSync(outputPath, JSON.stringify(result.attestation, null, 2));
+  fs.writeFileSync(outputPath, JSON.stringify(result.attestation, null, 2), {\n    encoding: "utf8",\n    mode: 0o600,\n    flag: "wx"\n  });
   console.log(`Proof saved: proofs/${filename}`);
 }
 
