@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node --env-file=.env src/index.js",
     "proof": "node --env-file=.env src/index.js",
-    "check:syntax": "node --check src/config.js && node --check src/github.js && node --check src/primus.js && node --check src/index.js"
+    "check:syntax": "node --check src/config.js && node --check src/github.js && node --check src/primus.js && node --check src/index.js",
+    "test": "node --test"
   },
   "keywords": [
     "primus",
