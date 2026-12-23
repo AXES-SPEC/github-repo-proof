@@ -154,12 +154,13 @@ The project does not hard-code a workaround or claim that the service issue has 
 
 ### Dependency audit note
 
-The project pins the transitive `ws` dependency to `8.23.4` using an npm override. This keeps the SDK's WebSocket dependency on a version newer than the affected versions reported by the audit.
+The project pins the transitive `ws` dependency to `8.23.4` using an npm override. This removes the affected `ws` versions reported by the earlier audit.
 
-The remaining npm audit finding is in `elliptic`, pulled in through the SDK's `ethers@5` dependency chain. As checked on 23 December 2026, npm lists `@primuslabs/zktls-core-sdk@0.3.9` as the latest release, and the reported advisory has no available fix. The project does not force an unverified `elliptic` replacement because that could affect cryptographic signing or verification compatibility.
+The remaining cryptographic dependency concern is `elliptic@6.6.1`, pulled in through the SDK's `ethers@5` dependency chain. GitHub's advisory for CVE-2025-14505 lists versions through `6.6.1` as affected and currently lists no official patched version.
 
-This is a documented upstream dependency risk, not a claim that the dependency is risk-free. Reassess it when Primus publishes an SDK update or the advisory provides a compatible fix.
+A community-maintained fork, `@mapped/elliptic`, publishes patched-version claims, but it is not the official upstream package. The upstream fix pull request remains open, and its proposed changes have received technical objections. This project does not adopt the fork or force a replacement without independent compatibility and cryptographic testing, particularly because this dependency is used in a signing-key path.
 
+This is a documented upstream dependency risk, not a claim that the dependency is risk-free or that the community fork is unsafe. Reassess when an official upstream fix or a sufficiently reviewed, tested replacement is available.
 ## License
 
 MIT
