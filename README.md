@@ -42,7 +42,8 @@ github-repo-proof/
 │   ├── index.js
 │   └── primus.js
 └── test/
-    └── github.test.js
+    ├── github.test.js
+    └── primus.test.js
 ```
 
 ## Requirements
@@ -125,7 +126,7 @@ Run the offline unit tests with:
 npm test
 ```
 
-The tests cover repository identifier validation and the GitHub API request/reveal-field construction. They do not contact GitHub or the Primus network, so they can run while the Primus proxy endpoint is unavailable.
+The tests cover repository identifier validation, GitHub API request/reveal-field construction, and the Primus verification flow using a mock client. They do not contact GitHub or the Primus network, so they can run while the Primus proxy endpoint is unavailable. The mocked tests validate application control flow; they do not cryptographically verify a real Primus attestation.
 
 Run JavaScript syntax checks with:
 
