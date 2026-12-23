@@ -1,7 +1,7 @@
 const { PrimusCoreTLS } = require("@primuslabs/zktls-core-sdk");
 
-async function generateProof(config, request, reveal) {
-  const zk = new PrimusCoreTLS();
+async function generateProof(config, request, reveal, PrimusClass = PrimusCoreTLS) {
+  const zk = new PrimusClass();
 
   try {
     await zk.init(config.appId, config.appSecret, "wasm");
