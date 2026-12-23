@@ -151,6 +151,15 @@ The project does not hard-code a workaround or claim that the service issue has 
 - Generated attestation files are created with owner-only permissions (`0600`) on supported Unix systems
 - Repository identifiers are validated before being inserted into the GitHub API URL
 
+
+### Dependency audit note
+
+The project pins the transitive `ws` dependency to `8.23.4` using an npm override. This keeps the SDK's WebSocket dependency on a version newer than the affected versions reported by the audit.
+
+The remaining npm audit finding is in `elliptic`, pulled in through the SDK's `ethers@5` dependency chain. As checked on 23 December 2026, npm lists `@primuslabs/zktls-core-sdk@0.3.9` as the latest release, and the reported advisory has no available fix. The project does not force an unverified `elliptic` replacement because that could affect cryptographic signing or verification compatibility.
+
+This is a documented upstream dependency risk, not a claim that the dependency is risk-free. Reassess it when Primus publishes an SDK update or the advisory provides a compatible fix.
+
 ## License
 
 MIT
