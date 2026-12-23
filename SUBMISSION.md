@@ -26,7 +26,7 @@ The application is designed to:
 - An initial live end-to-end run succeeded during development: the SDK initialized, returned an attestation, verified its signature, rejected a modified copy, and saved the output locally.
 - Later live runs could not be reproduced because connections to the configured Primus algorithm proxy failed. The observed errors and network checks are documented in the README.
 - The offline unit tests and CI pipeline validate project code and request construction; they do not replace a live Primus attestation.
-- The latest successful CI run before the final documentation-only updates is recorded in the repository's Actions history. The CI run for the final documentation commits must also complete successfully before submission.
+- GitHub Actions completed successfully for the security research report update and subsequent repository commits. The latest checked run, [workflow run 51441195398](https://github.com/AXES-SPEC/github-repo-proof/actions/runs/51441195398), completed with a successful conclusion. The workflow tests Node.js 20 and 22, runs `npm ci`, syntax checks, and the unit test suite.
 
 ## Security research
 
@@ -50,7 +50,7 @@ The fork was not adopted. The helper-level test does not force the RFC 6979 edge
 
 ## Reproduction
 
-See the README for prerequisites, credential setup, execution commands, expected verification behaviour, and the known service issue.
+See the [README](README.md) for prerequisites, credential setup, execution commands, expected verification behaviour, and the known service issue.
 
 Repository: https://github.com/AXES-SPEC/github-repo-proof
 
