@@ -83,7 +83,7 @@ The following tests were run in `/tmp/primus-elliptic-test`, not in the main pro
 
 - The Primus attestation test used a synthetic wallet and temporarily changed the SDK's expected signer address in-process. It did not verify a real PADO/Primus production signature.
 - The tests demonstrate basic API and runtime compatibility only.
-- A deterministic regression test that forces the leading-zero nonce edge case has **not yet been completed**.
+- The targeted helper-level leading-zero regression test in Section 6.1 is complete. A deterministic test that forces the RFC 6979 DRBG to emit the edge-case nonce during a complete ECDSA signing operation has **not yet been completed**.
 - These tests do not constitute a cryptographic audit or prove the fork is safe for production use.
 
 
@@ -144,7 +144,7 @@ The main project therefore retains its existing dependency tree and documents th
 
 Before reconsidering adoption:
 
-1. Build a deterministic regression test that exercises the leading-zero nonce case on a curve where truncation depends on the full byte length.
+1. Extend the helper-level regression into a deterministic end-to-end ECDSA signing test that forces the RFC 6979 leading-zero nonce case.
 2. Run tests against both the original implementation and the fork, and record the expected behavioural difference.
 3. Obtain the fork's complete source and test suite from its source repository, if available, and run those tests in a clean environment.
 4. Establish a reproducible dependency replacement and lockfile without manual changes under `node_modules`.
