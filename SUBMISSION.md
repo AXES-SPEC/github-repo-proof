@@ -16,7 +16,7 @@ The application is designed to:
 ## Implementation
 
 - Node.js application split into configuration, GitHub request construction, Primus integration, and orchestration modules.
-- Input validation and offline unit tests for repository identifiers and request construction.
+- Input validation and offline unit tests for repository identifiers, request construction, and the Primus verification control flow using a mock client.
 - Environment-based credential handling; real credentials are not included in the repository.
 - Generated proof JSON and local secrets are excluded from version control.
 - GitHub Actions runs syntax checks and unit tests on Node.js 20 and 22.
@@ -25,7 +25,7 @@ The application is designed to:
 
 - An initial live end-to-end run succeeded during development: the SDK initialized, returned an attestation, verified its signature, rejected a modified copy, and saved the output locally.
 - Later live runs could not be reproduced because connections to the configured Primus algorithm proxy failed. The observed errors and network checks are documented in the README.
-- The offline unit tests and CI pipeline validate project code and request construction; they do not replace a live Primus attestation.
+- The offline unit tests and CI pipeline validate project code, request construction, and mocked Primus verification control flow; they do not replace a live Primus attestation.
 - GitHub Actions completed successfully for the security research report update and subsequent repository commits. The latest checked run, [workflow run 51441195398](https://github.com/AXES-SPEC/github-repo-proof/actions/runs/51441195398), completed with a successful conclusion. The workflow tests Node.js 20 and 22, runs `npm ci`, syntax checks, and the unit test suite.
 
 ## Security research
@@ -44,7 +44,7 @@ The fork was not adopted. The helper-level test does not force the RFC 6979 edge
 ## Known limitations
 
 - A fresh live Primus attestation could not be reproduced during the latest development attempts because of the proxy connection issue.
-- The current offline unit tests do not exercise the live Primus service.
+- The current offline unit tests do not exercise the live Primus service or cryptographically verify a production attestation.
 - The security investigation is not a formal cryptographic audit or a complete exploit reproduction.
 - The upstream `elliptic` dependency risk remains documented and unresolved in the current dependency tree.
 
