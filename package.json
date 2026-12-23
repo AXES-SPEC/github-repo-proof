@@ -20,5 +20,8 @@
   "dependencies": {
     "@primuslabs/zktls-core-sdk": "^0.3.9",
     "tslib": "^2.9.1"
+  },
+  "overrides": {
+    "ws": "8.23.4"
   }
 }
