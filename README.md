@@ -107,6 +107,14 @@ The code is separated into small modules:
 - `primus.js` initializes the SDK, requests an attestation, verifies it, and performs the tamper test
 - `index.js` coordinates the workflow and writes the output file
 
+Run the offline unit tests with:
+
+```bash
+npm test
+```
+
+The tests cover repository identifier validation and the GitHub API request/reveal-field construction. They do not contact GitHub or the Primus network, so they can run while the Primus proxy endpoint is unavailable.
+
 Run JavaScript syntax checks with:
 
 ```bash
