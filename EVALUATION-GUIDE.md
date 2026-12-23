@@ -31,7 +31,7 @@ npm test
 
 The tests do not require Primus credentials or network access to Primus. They validate input handling, request construction, and mocked integration control flow.
 
-The GitHub Actions workflow also runs `npm ci`, syntax checks, and tests on Node.js 20 and 22. The latest checked run for the submission commit completed successfully:
+The GitHub Actions workflow also runs `npm ci`, syntax checks, and tests on Node.js 20 and 22. A successful baseline run for the implementation and earlier submission documentation is available here:
 
 https://github.com/AXES-SPEC/github-repo-proof/actions/runs/51447609764
 
