@@ -161,6 +161,10 @@ The remaining cryptographic dependency concern is `elliptic@6.6.1`, pulled in th
 A community-maintained fork, `@mapped/elliptic`, publishes patched-version claims, but it is not the official upstream package. The upstream fix pull request remains open, and its proposed changes have received technical objections. This project does not adopt the fork or force a replacement without independent compatibility and cryptographic testing, particularly because this dependency is used in a signing-key path.
 
 This is a documented upstream dependency risk, not a claim that the dependency is risk-free or that the community fork is unsafe. Reassess when an official upstream fix or a sufficiently reviewed, tested replacement is available.
+## Security research
+
+See [SECURITY-RESEARCH.md](SECURITY-RESEARCH.md) for the investigation of the transitive `elliptic` dependency, the community fork compatibility tests, limitations, and the decision not to replace the dependency without reproducible security validation.
+
 ## License
 
 MIT
