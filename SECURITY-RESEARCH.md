@@ -86,6 +86,25 @@ The following tests were run in `/tmp/primus-elliptic-test`, not in the main pro
 - A deterministic regression test that forces the leading-zero nonce edge case has **not yet been completed**.
 - These tests do not constitute a cryptographic audit or prove the fork is safe for production use.
 
+
+## 6.1 Targeted leading-zero regression test
+
+A focused helper-level regression test was run in the isolated lab against the original and fork implementations using the P-521 curve.
+
+The test supplied a 66-byte array whose first byte was zero and whose following byte was non-zero. For P-521, the implementation derives a 7-bit truncation from the full 66-byte (528-bit) input length to the curve's 521-bit order.
+
+Observed results:
+
+| Assertion | Result |
+|---|---|
+| Fork preserves full byte length | Passed |
+| Original BN-converted input loses the leading-zero length information | Passed |
+| The two implementations produce different truncation results | Passed |
+
+This directly confirms the behavioural difference in `_truncateToN()` for a leading-zero input.
+
+**Scope limitation:** This test exercises the truncation helper directly. It does not force the RFC 6979 DRBG to emit the exact edge-case nonce during a complete ECDSA signing operation, nor does it reproduce private-key recovery. It is a targeted regression test for the implementation behaviour, not a full exploit demonstration.
+
 ## 6. Reproducibility and package test-suite findings
 
 A manual symlink was used in the isolated test environment to make ethers load the fork in place of its nested original dependency. The npm dependency tree and lockfile continued to describe the original nested `elliptic@6.6.1`.
