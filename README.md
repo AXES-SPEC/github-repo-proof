@@ -148,6 +148,8 @@ The project does not hard-code a workaround or claim that the service issue has 
 - Do not commit `.env`, generated proof JSON, or `node_modules/`
 - Use your own Primus Developer Hub credentials
 - Review generated attestations before sharing them publicly
+- Generated attestation files are created with owner-only permissions (`0600`) on supported Unix systems
+- Repository identifiers are validated before being inserted into the GitHub API URL
 
 ## License
 
