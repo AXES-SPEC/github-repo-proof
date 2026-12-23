@@ -1,0 +1,23 @@
+{
+  "name": "github-repo-proof",
+  "version": "1.0.0",
+  "description": "A Node.js demonstration of GitHub repository data attestation with the Primus zkTLS Core SDK",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "proof": "node --env-file=.env src/index.js",
+    "check:syntax": "node --check src/config.js && node --check src/github.js && node --check src/primus.js && node --check src/index.js"
+  },
+  "keywords": [
+    "primus",
+    "zktls",
+    "attestation",
+    "github",
+    "verification"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@primuslabs/zktls-core-sdk": "^0.3.9",
+    "tslib": "^2.9.1"
+  }
+}
