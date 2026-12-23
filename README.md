@@ -149,7 +149,7 @@ In later runs, both the original script and modular implementation failed with:
 - `TlsNetworkError 10004: connect to proxy error`
 - `PrimusServerNetworkError 10003: connect to pado error`
 
-The production node-list endpoint `https://api.padolabs.org/public/algo/nodes` remained reachable and returned `api2.padolabs.org` as the only algorithm and proxy domain. However, TCP connections to that host on port 443 were refused from two tested internet connections.
+The production node-list endpoint `https://api.padolabs.org/public/algo/nodes` remained reachable and returned `api2.padolabs.org` as the only algorithm and proxy domain. However, TCP connections to that host on port 443 were refused during the recorded connectivity checks.
 
 This points to a production proxy endpoint or network-path availability issue. It has not been conclusively established whether the cause is on the service side or an upstream network path. No alternative production node was returned by the node-list API during these checks.
 
