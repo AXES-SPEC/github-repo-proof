@@ -28,7 +28,7 @@ The application is designed to:
 - On 23 December 2026, the public node-discovery API returned HTTP 200 and advertised `api2.padolabs.org`. That hostname resolved, but TCP port 443 refused connections from the test network. The development hostname accepted TCP connections, while requests to its tested `/algoproxy` and `/algorithm` routes returned HTTP 502.
 - These observations support an endpoint/connectivity problem as the leading explanation for the failed live runs. They do not prove a global Primus/Pado outage, and they do not completely exclude an authentication issue.
 - The offline unit tests and CI pipeline validate project code, request construction, and mocked Primus verification control flow; they do not replace a live Primus attestation.
-- GitHub Actions completed successfully for the latest checked documentation commit (`30d175ae4c74c5a4e585945e1392d08853d8d7d6`). [Workflow run 51449130083](https://github.com/AXES-SPEC/github-repo-proof/actions/runs/51449130083) completed successfully, with both Node.js 20.x and 22.x jobs passing. The workflow runs `npm ci`, syntax checks, and the unit test suite.
+- GitHub Actions passed for the two latest documentation updates: [run #31](https://github.com/AXES-SPEC/github-repo-proof/actions/runs/51588012800) and [run #32](https://github.com/AXES-SPEC/github-repo-proof/actions/runs/51588016992). Both runs completed successfully, and run #32 confirms that Node.js 20.x and 22.x jobs passed. The workflow runs `npm ci`, syntax checks, and the unit test suite.
 
 ## Security research
 
