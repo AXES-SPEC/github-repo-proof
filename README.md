@@ -6,7 +6,7 @@ The initial proof of concept requested a repository's `full_name` and `stargazer
 
 > **Current status:** The initial end-to-end proof succeeded in this development environment. Subsequent attempts have been blocked by a connection failure to the production Primus algorithm proxy (`api2.padolabs.org`). The project code is published, but a fresh successful attestation could not be reproduced during the latest testing. See [Known service issue](#known-service-issue).
 
-For a concise overview of implementation, evidence, test results, and known limitations, see the [Submission Summary](SUBMISSION.md)
+For a concise overview of implementation, evidence, test results, and known limitations, see the [Submission Summary](SUBMISSION.md).
 
 ## What it demonstrates
 
@@ -28,6 +28,7 @@ github-repo-proof/
 │       └── node-ci.yml
 ├── .env.example
 ├── .gitignore
+├── EVALUATION-GUIDE.md
 ├── LICENSE
 ├── package.json
 ├── package-lock.json
@@ -62,10 +63,10 @@ github-repo-proof/
    cd github-repo-proof
    ```
 
-2. Install dependencies
+2. Install the exact dependency versions recorded in the lockfile
 
    ```bash
-   npm install
+   npm ci
    ```
 
 3. Create your local environment file
@@ -163,7 +164,6 @@ The project does not hard-code a workaround or claim that the service issue has 
 - Review generated attestations before sharing them publicly
 - Generated attestation files are created with owner-only permissions (`0600`) on supported Unix systems
 - Repository identifiers are validated before being inserted into the GitHub API URL
-
 
 ### Dependency audit note
 
