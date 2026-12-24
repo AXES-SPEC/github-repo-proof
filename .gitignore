@@ -3,3 +3,7 @@
 !.env.example
 node_modules/
 proofs/*.json
+
+# Local verification evidence
+/attestation.json
+/audit-report.json
