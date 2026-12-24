@@ -33,13 +33,18 @@ The tests do not require Primus credentials or network access to Primus. They va
 
 The local validation performed on 24 December 2026 completed successfully: dependency installation and syntax checks passed, and all 8 unit tests passed (0 failures, 0 skipped).
 
-The GitHub Actions workflow also runs `npm ci`, syntax checks, and tests on Node.js 20 and 22. The latest run, #36, was triggered by commit `2bafd8559fba865342cd70020883b76a968f2abc` and both Node.js matrix jobs passed:
+The GitHub Actions workflow runs `npm ci`, syntax checks, and tests on Node.js 20.x and 22.x. The implementation checks in run #36 passed on both matrix jobs:
 
 https://github.com/AXES-SPEC/github-repo-proof/actions/runs/51596909314
 
-The preceding README update also passed in run #35:
+The subsequent documentation updates also passed CI:
 
-https://github.com/AXES-SPEC/github-repo-proof/actions/runs/51590542735
+- Run #37 — submission documentation update: passed.
+  https://github.com/AXES-SPEC/github-repo-proof/actions/runs/51598389835
+- Run #38 — evaluator guide documentation update: passed on Node.js 20.x and 22.x. **This is the latest recorded CI run.**
+  https://github.com/AXES-SPEC/github-repo-proof/actions/runs/51598420766
+
+The latest repository commit recorded for this submission is `b72c549cf214efd63d1e836e3ac9b0a0d33c1e91`.
 
 ## 3. Optional live demonstration
 
